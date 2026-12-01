@@ -245,3 +245,18 @@ Fonte: [radar de 26/11](pesquisa/radar-2026-11-26.md). Não são entregas implem
 | Adiar | ERP de estoque | Incerto / alto / baixa | Reavaliar após evidências específicas e validação. |
 
 Validação com gestores continua pendente; testes sintéticos não substituem essa etapa.
+
+## Radar 01/12/2026 — marmitarias, delivery e visibilidade financeira
+
+Fonte: [radar de 01/12](pesquisa/radar-2026-12-01.md). São propostas de discovery, não funcionalidades implementadas nem novas RAIs.
+
+| Prioridade | Proposta | Valor / esforço / confiança | Critério de aceite para discovery |
+| --- | --- | --- | --- |
+| P0 | Testar o fluxo atual com MEIs de marmita | Alto potencial / baixo / média | Sessões exploratórias sem pretensão estatística; observar cadastro de porção, embalagem, taxa/custo do canal e interpretação da contribuição. Registrar tarefas concluídas, correções, tempo e dúvidas; não declarar ICP validado sem resultado. |
+| P1 | Investigar conciliação de repasse real por canal | Alto potencial / médio / média-baixa | Obter, com autorização, exemplos anonimizados de extrato/CSV; mapear comissão, logística, publicidade, embalagem e promoções; medir diferença entre líquido calculado e recebido antes de implementar. A comparação simulada do PR #31 e o CSV sintético do PR #34 não equivalem a conciliação real. |
+| P2 | Testar resumo financeiro semanal com dados existentes | Médio / baixo / baixa | Comparar o resumo n8n/CSV com o processo manual; medir tempo, completude, defasagem e capacidade de identificar uma decisão. Não criar outro módulo de relatórios antes do teste. |
+| Adiar | Otimizador de escalas, ERP completo ou integração automática com plataformas | Incerto / alto / baixa | Reavaliar somente após dados de operadores, formatos de arquivo e limites legais/contratuais claramente definidos. |
+
+**Correções de escopo:** RAI-009 (ficha técnica), RAI-008 (promoções) e RAI-013 (explicação local) já estão concluídas na main. O item de texto da ficha foi integrado pelo PR #51 em 25/11; a linha corrigida está nesta branch documental. Não atribuir o discovery acima a uma RAI ainda inexistente.
+
+Validação com gestores continua pendente. Os N e percentuais do Sebrae-SP, NRA e Abrasel são de suas respectivas pesquisas e não substituem teste do produto.
