@@ -49,3 +49,23 @@ Esta atualização acrescenta evidências novas e atualiza pesquisas já registr
 - **C-20261126-02 / James Beard Foundation + Deloitte:** página do relatório 2026 informa 49% dos operadores com algum grau de insuficiência de pessoal e queda reportada de 13% na escassez em relação a 2024. A associação entre adoção tecnológica moderada e desempenho é correlacional, não causal. Manter o ID existente. [Relatório](https://www.jamesbeard.org/impact/research-and-reports/2026-independent-restaurant-industry-report)
 
 As fontes estão classificadas por método e recorte; frequências só são atribuídas às pesquisas que as mediram. País desconhecido nos relatos é mantido como não confirmado. Validação de produto com operadores segue pendente.
+
+
+## Atualização 02/12/2026 — adaptação de turnos e carga administrativa
+
+Esta rodada acrescenta dois relatos individuais e uma pesquisa multissetorial, atualiza C-20261128-01 e registra a fonte regulatória separadamente. A pesquisa multissetorial não foi tratada como evidência específica de restaurantes.
+
+| Tema | Evidência e alcance | Decisão no produto |
+| --- | --- | --- |
+| **Adaptação de turnos (C-20261128-01)** | Abrasel, N=2.049 empresas, campo 18–25/11/2026. 21% já definiram plano, 58% avaliam, 14% não começaram e 29% dizem conhecer bem as mudanças. 66% pretendem reorganizar turnos, 33% reduzir dias/horários, 30% investir em tecnologia. 87% consideram necessário reajustar preços, mas 49% planejam fazê-lo; 68% destes estimam 5%–15%. Não há recorte de porte publicado. [Abrasel](https://abrasel.com.br/noticias/noticias/fim-da-6x1-87-dos-bares-e-restaurantes-preveem-reajuste-de-precos-aponta-abrasel/) | Discovery com PRs #30/#33 para comparar cobertura, horários, capacidade e custo informado. Não criar planejador de escala nem compliance trabalhista automaticamente. |
+| **Tempo administrativo em pequenos negócios (C-20261202-01)** | Pesquisa Nu Empresas/Bridge Research reportada pela Folha, N=1.200 pequenos negócios de vários setores: média de 9 h/semana; 41% citam controle de entradas/saídas. Sem corte específico de restaurantes. [Folha](https://c-level.folha.uol.com.br/negocios/2026/10/empresarios-brasileiros-perdem-3-meses-de-trabalho-por-ano-com-burocracia-financeira-diz-pesquisa.shtml) | Testar CSV + n8n existentes e medir tempo/correções; não assumir economia de tempo. |
+| **Visibilidade gerencial (C-20261202-02)** | Gerente de operação muito pequena relata acesso apenas às vendas diárias, sem relatórios de mão de obra ou livros. Um caso individual, país e data exata não confirmados. [Reddit](https://www.reddit.com/r/KitchenConfidential/comments/1uoj93l/what_is_wrong_with_business_owners/) | Pergunta de discovery sobre quem recebe cada indicador e com que frequência. |
+| **Margem em pequeno fast-casual (C-20261202-03)** | Proprietário autodeclarado nos EUA descreve alimentos, mão de obra e utilidades consumindo vendas mesmo sem aluguel. Um relato individual, sem demonstrações. [Reddit](https://www.reddit.com/r/restaurantowners/comments/1rqa1o3/how_many_more_years_do_you_think_indie/) | Testar compreensão de contribuição e custos incrementais com os cenários já implementados. |
+| **Contexto regulatório** | MTE informa mudança para 42 h e dois repousos semanais em 16/12/2026, com etapa de 40 h em 16/12/2027. É fonte regulatória, não pesquisa de prevalência. [MTE](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/governo-federal-publica-portaria-com-regras-complementares-para-aplicacao-da-escala-5x2) | Usar somente como contexto; não apresentar orientação legal, escala automática ou cálculo de folha. |
+
+### Atualização de séries existentes
+
+- **M002 / National Restaurant Association:** outubro de 2026, PPI de alimentos no atacado +1,2% ante setembro; +35% ante fevereiro de 2020 e -0,5% ante outubro de 2025. É índice dos EUA e não deve ser aplicado a custos brasileiros. [NRA](https://restaurant.org/research-and-media/research/restaurant-economic-insights/economic-indicators/food-costs/)
+- **E035 / National Restaurant Association:** a análise de julho de 2026 estima despesas totais do restaurante médio 36% acima de 2019 e reporta 42% dos operadores sem lucro em 2025. Manter o recorte norte-americano e não extrapolar para pequenos restaurantes brasileiros. [NRA](https://restaurant.org/research-and-media/research/restaurant-economic-insights/analysis-commentary/elevated-costs-continue-to-pressure-restaurant-profitability/)
+
+Os registros de Reddit permanecem como relatos individuais sem frequência mensurada. Nenhuma nova reclamação específica de plataforma ou validação com proprietários foi confirmada nesta rodada.
