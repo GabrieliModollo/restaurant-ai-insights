@@ -22,7 +22,7 @@ Uma entrega só é concluída depois do merge, feito pela pessoa responsável.
 | 13 | P1 | Demo online gratuita (concluída, PRs #45 e #46) | Render no plano gratuito, modo por regras, publicada automaticamente a cada merge na `main`; sem chaves no repositório. Hugging Face descartado: Spaces Docker exigem plano pago. |
 | 14 | P1 | Automação no n8n (concluída, PR #49) | Fluxo versionado, sem credenciais, que lê o CSV de referência, chama a API e salva um resumo diário em Markdown com os números do motor; execução real verificada. |
 | 15 | P1 | Agente com MCP e vídeo (concluída, PR #50) | Modelo local escolhe a ferramenta MCP e responde só com números do motor; respostas com números sem origem são recusadas; GIF montado a partir de uma execução real. |
-| 16 | P1 | Ficha técnica a partir de texto (em revisão) | Texto colado preenche o formulário para revisão; números das linhas lidas pelas regras, IA só para nomes e linhas soltas marcadas para conferir; nenhum número fora do texto; avaliação com conjunto novo. |
+| 16 | P1 | Ficha técnica a partir de texto (concluída, PR #51) | Texto colado preenche o formulário para revisão; números das linhas lidas pelas regras, IA só para nomes e linhas soltas marcadas para conferir; nenhum número fora do texto; avaliação com conjunto novo. |
 
 ## Melhorias de arquitetura
 
@@ -233,3 +233,48 @@ Validação com pessoas reais, que depende da pessoa responsável:
 ## Decisões tomadas
 
 - **Branch `feature/analise-avaliacoes`:** permanece separada do simulador.
+
+## Radar 26/11/2026 — propostas de próximo ciclo
+
+Fonte: [radar de 26/11](pesquisa/radar-2026-11-26.md). Não são entregas implementadas.
+
+| Prioridade | Proposta | Valor / esforço / confiança | Aceite |
+| --- | --- | --- | --- |
+| P1 | Avaliar sensibilidade a custos e demanda no assistente existente | Alto / baixo / média | Casos sintéticos com variação de preço e volume, números do motor e hipóteses explícitas; não prever demanda. |
+| P2 | Discovery de perdas por ingrediente | Médio potencial / baixo / média-baixa | Definir dados mínimos, distinguir perda de consumo e testar cálculo em exemplos fictícios antes de implementar. |
+| Adiar | ERP de estoque | Incerto / alto / baixa | Reavaliar após evidências específicas e validação. |
+
+Validação com gestores continua pendente; testes sintéticos não substituem essa etapa.
+
+## Radar 01/12/2026 — marmitarias, delivery e visibilidade financeira
+
+Fonte: [radar de 01/12](pesquisa/radar-2026-12-01.md). São propostas de discovery, não funcionalidades implementadas nem novas RAIs.
+
+| Prioridade | Proposta | Valor / esforço / confiança | Critério de aceite para discovery |
+| --- | --- | --- | --- |
+| P0 | Testar o fluxo atual com MEIs de marmita | Alto potencial / baixo / média | Sessões exploratórias sem pretensão estatística; observar cadastro de porção, embalagem, taxa/custo do canal e interpretação da contribuição. Registrar tarefas concluídas, correções, tempo e dúvidas; não declarar ICP validado sem resultado. |
+| P1 | Investigar conciliação de repasse real por canal | Alto potencial / médio / média-baixa | Obter, com autorização, exemplos anonimizados de extrato/CSV; mapear comissão, logística, publicidade, embalagem e promoções; medir diferença entre líquido calculado e recebido antes de implementar. A comparação simulada do PR #31 e o CSV sintético do PR #34 não equivalem a conciliação real. |
+| P2 | Testar resumo financeiro semanal com dados existentes | Médio / baixo / baixa | Comparar o resumo n8n/CSV com o processo manual; medir tempo, completude, defasagem e capacidade de identificar uma decisão. Não criar outro módulo de relatórios antes do teste. |
+| Adiar | Otimizador de escalas, ERP completo ou integração automática com plataformas | Incerto / alto / baixa | Reavaliar somente após dados de operadores, formatos de arquivo e limites legais/contratuais claramente definidos. |
+
+**Correções de escopo:** RAI-009 (ficha técnica), RAI-008 (promoções) e RAI-013 (explicação local) já estão concluídas na main. O item de texto da ficha foi integrado pelo PR #51 em 25/11; a linha corrigida está nesta branch documental. Não atribuir o discovery acima a uma RAI ainda inexistente.
+
+Validação com gestores continua pendente. Os N e percentuais do Sebrae-SP, NRA e Abrasel são de suas respectivas pesquisas e não substituem teste do produto.
+
+
+## Radar 02/12/2026 — turnos, rotina financeira e visibilidade gerencial
+
+Fonte: [radar de evidências de 02/12](pesquisa/radar-2026-12-02.md). As observações abaixo são propostas de discovery; não criam nova RAI nem declaram validação com usuários.
+
+| Prioridade | Proposta | Valor / esforço / confiança | Critério de aceite para discovery |
+| --- | --- | --- | --- |
+| P0 — discovery | Entender adaptação de turnos e horários diante da mudança de jornada | Alto potencial / baixo–médio / média | Conversar com 3–5 pequenos operadores e mapear, em dados agregados, horários, cobertura de funções, demanda por faixa e custo de equipe informado. Testar se comparar turnos/horários/volume ajuda uma decisão. Não capturar dados pessoais de empregados; não oferecer conformidade trabalhista nem cálculo de folha. Usar MTE e instrumentos coletivos como referência externa. |
+| P1 — discovery | Testar resumo financeiro semanal usando CSV + n8n já existentes | Médio–alto / baixo / média-baixa | Comparar o processo manual e o resumo gerado: tempo, campos ausentes, correções, divergência com a origem e decisões identificadas. Não construir outro dashboard antes de observar o uso. |
+| P2 — discovery | Investigar quem precisa receber relatórios (proprietário, gerente ou contador) | Médio / baixo / baixa | Usar relatos individuais apenas como roteiro de entrevista. Confirmar frequência, indicadores e decisões com operadores diferentes; não inferir prevalência a partir do Reddit. |
+| Manter sem expansão | Ficha técnica, comparação por canal e explicação de contribuição | Alto / já implementado / média técnica | Avaliar compreensão e precisão com operadores antes de abrir módulo paralelo de estoque, financeiro ou RH. |
+
+**Enquadramento:** PR #30 compara desconto menor e custo de reforço de equipe; PR #33 compara picos de pedidos; PR #34 importa CSV de referência; PR #49 automatiza um resumo diário. Esses componentes não equivalem a um planejador de escalas legais nem comprovam redução do trabalho administrativo. O efeito deve ser testado.
+
+**Contexto regulatório:** a orientação oficial do MTE indica mudança da jornada em 16/12/2026 e nova etapa em 16/12/2027. Esse prazo justifica prioridade de discovery, não autorização para codificar uma solução de compliance. Fonte e limites: [MTE — Portaria e regras complementares](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/governo-federal-publica-portaria-com-regras-complementares-para-aplicacao-da-escala-5x2).
+
+**Sem nova RAI:** RAI-008, RAI-009 e RAI-013 seguem concluídas. As propostas não devem receber identificador RAI até decisão de escopo baseada em discovery.

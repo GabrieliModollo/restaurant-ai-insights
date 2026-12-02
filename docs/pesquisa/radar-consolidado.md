@@ -1,6 +1,6 @@
 # Evidências de produto para o simulador
 
-Síntese dos rascunhos de 5 a 23 de novembro de 2026. As fontes ajudam a justificar hipóteses de
+Síntese dos rascunhos de 5 de novembro a 1º de dezembro de 2026. As fontes ajudam a justificar hipóteses de
 produto. Os exemplos do simulador continuam fictícios, e a facilidade de uso permanece a validar.
 
 | Tema | Evidência e alcance | Decisão no simulador |
@@ -31,3 +31,41 @@ recortes e os identificadores provisórios.
 - Base e primeiras rodadas. [#9](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/9) · [#11](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/11) · [#12](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/12) · [#13](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/13) · [#14](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/14)
 - Compras, rendimento e operação. [#15](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/15) · [#16](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/16) · [#17](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/17) · [#18](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/18) · [#19](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/19)
 - Limites, percepção de valor e despesas. [#20](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/20) · [#21](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/21) · [#22](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/22) · [#23](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/23) · [#24](https://github.com/GabrieliModollo/restaurant-ai-insights/pull/24)
+
+## Atualização 01/12/2026 — segmento marmitaria, delivery e gestão do tempo
+
+Esta atualização acrescenta evidências novas e atualiza pesquisas já registradas. Não transforma relatos ou percentuais de outras populações em prevalência de pequenos restaurantes brasileiros.
+
+| Tema | Evidência e alcance | Decisão no produto |
+| --- | --- | --- |
+| **Marmitarias e MEIs** | Sebrae-SP, matéria de 10/08/2026, pesquisa por e-mail com 1.080 MEIs do CNAE 5620-1/04 em SP (campo 18–31/05/2026): 42% citaram controle de custos, 38% concorrência, 29% logística de entrega; 61% dizem procurar reduzir desperdício. Não é amostra nacional de restaurantes de salão. [Sebrae-SP](https://sp.agenciasebrae.com.br/cultura-empreendedora/pesquisa-sebrae-sp-investimento-do-mei-para-comecar-a-vender-marmita-e-de-r-3-mil-3/) | Testar a marmitaria como segmento de discovery usando ficha por porção e comparação por canal já implementadas. Não declarar ICP validado nem desenvolver ERP. |
+| **Margem de delivery** | National Restaurant Association, resultados preliminares de 14/05/2026, N=830 respostas: entre quem oferece delivery de terceiros, 45% no total, 47% full-service e 43% limited-service disseram não ter lucro nesses pedidos; 66% reportaram taxa média de 15%–29,9%. Amostra dos EUA, sem recorte de porte; manifestação da associação à FTC. [NRA/FTC (PDF)](https://www.restaurant.org/getmedia/f925bcf1-9195-401d-9a1f-341e0e1e5b31/National-Restaurant-Association-Comments-FTC-Online-Food-Delivery-05182026.pdf) | Comparar custo modelado com repasse recebido apenas após discovery de extratos reais. PR #31 já simula custos por canal; PR #34 importa CSV de referência sintético. |
+| **Reclamações de plataforma** | Quaest/Folha, publicação 14/03/2026, 14 restaurantes de SP e Goiânia ouvidos em nov.–dez./2025: entrevistados relataram taxas variáveis, suporte e relatórios problemáticos em iFood/99Food/Keeta. Casos de custo acima de 30%/35% são relatos qualitativos, não médias auditadas nem frequência setorial. [Folha/Quaest](https://www1.folha.uol.com.br/amp/colunas/painelsa/2026/03/restaurantes-criticam-ifood-99food-e-keeta-por-taxas-e-suporte-precario-diz-pesquisa.shtml) | Investigar conciliação de repasses, sem acusar plataforma, construir integração ou duplicar a simulação existente. |
+| **Tempo para acompanhar finanças** | Proprietário de restaurante italiano recém-aberto com dois operadores, país não confirmado, disse no Reddit (29/10/2026) que o trabalho diário impede análise de rentabilidade. Um proprietário de restaurante mexicano de 26 assentos no Bronx relatou vendas e caixa apertado com custos de folha, aluguel e delivery (23/06/2026). São relatos individuais, não prevalência. [Reddit — tempo financeiro](https://www.reddit.com/r/restaurantowners/comments/1xidw46/need_help_cafe_owner/) · [Reddit — caixa e delivery](https://www.reddit.com/r/restaurant/comments/1udmsdt/considering_switching_my_small_restaurant_from/) | Testar resumo semanal sobre CSV e n8n já existentes; não presumir que automação atual resolve a tarefa. |
+
+### Atualização de evidências existentes
+
+- **C-20261128-01 / Abrasel:** a fonte primária publicada em 27/11/2026 descreve a mesma pesquisa de 2.049 empresas (18–25/11), não uma nova amostra. Diferenciar 87% que consideram necessário reajustar preços de 49% que planejam fazê-lo. Também reporta 66% reorganizando turnos, 33% reduzindo horários/dias, 30% investindo em tecnologia; em outubro, 40% tiveram lucro, 38% equilíbrio e 22% prejuízo. [Abrasel](https://vrdmg.abrasel.com.br/noticias/noticias/fim-da-6x1-87-dos-bares-e-restaurantes-preveem-reajuste-de-precos-aponta-abrasel261127020033/)
+- **C-20261126-02 / James Beard Foundation + Deloitte:** página do relatório 2026 informa 49% dos operadores com algum grau de insuficiência de pessoal e queda reportada de 13% na escassez em relação a 2024. A associação entre adoção tecnológica moderada e desempenho é correlacional, não causal. Manter o ID existente. [Relatório](https://www.jamesbeard.org/impact/research-and-reports/2026-independent-restaurant-industry-report)
+
+As fontes estão classificadas por método e recorte; frequências só são atribuídas às pesquisas que as mediram. País desconhecido nos relatos é mantido como não confirmado. Validação de produto com operadores segue pendente.
+
+
+## Atualização 02/12/2026 — adaptação de turnos e carga administrativa
+
+Esta rodada acrescenta dois relatos individuais e uma pesquisa multissetorial, atualiza C-20261128-01 e registra a fonte regulatória separadamente. A pesquisa multissetorial não foi tratada como evidência específica de restaurantes.
+
+| Tema | Evidência e alcance | Decisão no produto |
+| --- | --- | --- |
+| **Adaptação de turnos (C-20261128-01)** | Abrasel, N=2.049 empresas, campo 18–25/11/2026. 21% já definiram plano, 58% avaliam, 14% não começaram e 29% dizem conhecer bem as mudanças. 66% pretendem reorganizar turnos, 33% reduzir dias/horários, 30% investir em tecnologia. 87% consideram necessário reajustar preços, mas 49% planejam fazê-lo; 68% destes estimam 5%–15%. Não há recorte de porte publicado. [Abrasel](https://abrasel.com.br/noticias/noticias/fim-da-6x1-87-dos-bares-e-restaurantes-preveem-reajuste-de-precos-aponta-abrasel/) | Discovery com PRs #30/#33 para comparar cobertura, horários, capacidade e custo informado. Não criar planejador de escala nem compliance trabalhista automaticamente. |
+| **Tempo administrativo em pequenos negócios (C-20261202-01)** | Pesquisa Nu Empresas/Bridge Research reportada pela Folha, N=1.200 pequenos negócios de vários setores: média de 9 h/semana; 41% citam controle de entradas/saídas. Sem corte específico de restaurantes. [Folha](https://c-level.folha.uol.com.br/negocios/2026/10/empresarios-brasileiros-perdem-3-meses-de-trabalho-por-ano-com-burocracia-financeira-diz-pesquisa.shtml) | Testar CSV + n8n existentes e medir tempo/correções; não assumir economia de tempo. |
+| **Visibilidade gerencial (C-20261202-02)** | Gerente de operação muito pequena relata acesso apenas às vendas diárias, sem relatórios de mão de obra ou livros. Um caso individual, país e data exata não confirmados. [Reddit](https://www.reddit.com/r/KitchenConfidential/comments/1uoj93l/what_is_wrong_with_business_owners/) | Pergunta de discovery sobre quem recebe cada indicador e com que frequência. |
+| **Margem em pequeno fast-casual (C-20261202-03)** | Proprietário autodeclarado nos EUA descreve alimentos, mão de obra e utilidades consumindo vendas mesmo sem aluguel. Um relato individual, sem demonstrações. [Reddit](https://www.reddit.com/r/restaurantowners/comments/1rqa1o3/how_many_more_years_do_you_think_indie/) | Testar compreensão de contribuição e custos incrementais com os cenários já implementados. |
+| **Contexto regulatório** | MTE informa mudança para 42 h e dois repousos semanais em 16/12/2026, com etapa de 40 h em 16/12/2027. É fonte regulatória, não pesquisa de prevalência. [MTE](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/governo-federal-publica-portaria-com-regras-complementares-para-aplicacao-da-escala-5x2) | Usar somente como contexto; não apresentar orientação legal, escala automática ou cálculo de folha. |
+
+### Atualização de séries existentes
+
+- **M002 / National Restaurant Association:** outubro de 2026, PPI de alimentos no atacado +1,2% ante setembro; +35% ante fevereiro de 2020 e -0,5% ante outubro de 2025. É índice dos EUA e não deve ser aplicado a custos brasileiros. [NRA](https://restaurant.org/research-and-media/research/restaurant-economic-insights/economic-indicators/food-costs/)
+- **E035 / National Restaurant Association:** a análise de julho de 2026 estima despesas totais do restaurante médio 36% acima de 2019 e reporta 42% dos operadores sem lucro em 2025. Manter o recorte norte-americano e não extrapolar para pequenos restaurantes brasileiros. [NRA](https://restaurant.org/research-and-media/research/restaurant-economic-insights/analysis-commentary/elevated-costs-continue-to-pressure-restaurant-profitability/)
+
+Os registros de Reddit permanecem como relatos individuais sem frequência mensurada. Nenhuma nova reclamação específica de plataforma ou validação com proprietários foi confirmada nesta rodada.
