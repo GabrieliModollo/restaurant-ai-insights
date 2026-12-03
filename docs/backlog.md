@@ -233,3 +233,12 @@ Validação com pessoas reais, que depende da pessoa responsável:
 ## Decisões tomadas
 
 - **Branch `feature/analise-avaliacoes`:** permanece separada do simulador.
+
+
+## Radar de evidências — 03/12/2026
+
+Nova evidência E037 (Restaurant365, relatório de meio de ano de 2026, EUA): entre mais de 420 operadores/10 mil unidades, 64% disseram operar abaixo da capacidade plena; 17% limitaram horários, 12% reduziram cardápio e 7% fecharam dias normalmente abertos. Pesquisa de fornecedor, portes não discriminados: confiança média para a amostra e baixa para extrapolar a pequenos negócios brasileiros. Fonte e ficha completa em [radar-2026-12-03.md](pesquisa/radar-2026-12-03.md).
+
+**Prioridade proposta — discovery, sem nova RAI:** reutilizar PR #30 (comparação de equipe), #33 (pico) e #42/#43 (assistente/avaliação) para investigar se operadores conseguem comparar capacidade, demanda por faixa horária, pedidos concluídos e custo de equipe. Critérios de validação: disponibilidade e qualidade de vendas/horas por faixa; erro da capacidade estimada; contribuição incremental após custo de equipe; tempo para montar/interpretar cenário; confirmação dos alertas pelo operador. Não implementar escala automática nem compliance trabalhista com base apenas em pesquisa agregada.
+
+Abrasel de 27/11 e NRA de 22/07 são atualizações/contexto de evidências já existentes, não novos IDs. Não houve entrevistas, testes de software ou validação com usuários nesta rodada.
